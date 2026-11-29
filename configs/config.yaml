@@ -1,0 +1,45 @@
+# PTB-XL 12-Lead ECG Multi-Label Classification Configuration
+
+data:
+  data_dir: "data/raw/ptb-xl"
+  processed_dir: "data/processed"
+  sampling_rate: 100            # 100 Hz -> (1000, 12) for 10s recordings
+  num_samples: 1000
+  num_leads: 12
+  lead_names: ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+  superclasses: ["NORM", "MI", "STTC", "CD", "HYP"]
+  train_folds: [1, 2, 3, 4, 5, 6, 7, 8]
+  val_fold: 9
+  test_fold: 10
+
+preprocessing:
+  bandpass_low_hz: 0.5
+  bandpass_high_hz: 40.0
+  filter_order: 4
+  normalize_per_lead: true
+
+model:
+  name: "ResNet1D18"
+  in_channels: 12
+  num_classes: 5
+  base_filters: 32
+  kernel_size: 5
+  dropout: 0.2
+
+training:
+  seed: 42
+  batch_size: 128
+  epochs: 12
+  learning_rate: 0.002
+  weight_decay: 0.0001
+  loss_type: "weighted_bce"     # options: "bce", "weighted_bce", "focal"
+  focal_gamma: 2.0
+  lr_scheduler_patience: 2
+  lr_scheduler_factor: 0.5
+  early_stopping_patience: 4
+  checkpoint_path: "checkpoints/resnet1d18_best.pth"
+  num_workers: 0
+
+evaluation:
+  results_dir: "reports"
+  optimize_thresholds_on_val: true

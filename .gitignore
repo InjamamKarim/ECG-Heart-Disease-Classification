@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Data & large artifacts
+data/raw/
+data/processed/
+*.npy
+*.npz
+
+# Checkpoints (keep best model or track via LFS if needed, ignore temp)
+checkpoints/temp_*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
